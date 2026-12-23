@@ -19,8 +19,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Button
@@ -168,7 +168,7 @@ fun AuthScreen(
                         subtitle = "Сами вписывайте название, адрес и заметки"
                     )
                     FeatureRow(
-                        icon = Icons.Rounded.CompareArrows,
+                        icon = Icons.AutoMirrored.Rounded.CompareArrows,
                         title = "Честное сравнение",
                         subtitle = "Сравниваем цены между сетями и за 1 кг / 1 л"
                     )

@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -71,7 +71,7 @@ private enum class AppTab(
     val tag: String
 ) {
     SCAN("Сканер", Icons.Rounded.CameraAlt, "nav_scan"),
-    COMPARE("Сравнение", Icons.Rounded.CompareArrows, "nav_compare"),
+    COMPARE("Сравнение", Icons.AutoMirrored.Rounded.CompareArrows, "nav_compare"),
     DATABASE("База и магазины", Icons.Rounded.Inventory2, "nav_database")
 }
 
