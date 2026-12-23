@@ -1,0 +1,296 @@
+##[debug]Evaluating condition for step: 'Set up Android SDK'
+##[debug]Evaluating: success()
+##[debug]Evaluating success:
+##[debug]=> true
+##[debug]Result: true
+##[debug]Starting: Set up Android SDK
+##[debug]Loading inputs
+##[debug]Loading env
+Run android-actions/setup-android@v3
+Found preinstalled sdkmanager in /usr/local/lib/android/sdk/cmdline-tools/latest with following source.properties:
+Pkg.Revision=20.0
+Pkg.Path=cmdline-tools;20.0
+Pkg.Desc=Android SDK Command-line Tools
+
+Wrong version in preinstalled sdkmanager
+Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+##[debug]Downloading https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+##[debug]Destination /home/runner/work/_temp/7998dcc3-5cd0-4756-b9d5-e0d2a9f01340
+##[debug]download complete
+/usr/bin/unzip -o /home/runner/work/_temp/7998dcc3-5cd0-4756-b9d5-e0d2a9f01340
+Archive:  /home/runner/work/_temp/7998dcc3-5cd0-4756-b9d5-e0d2a9f01340
+ extracting: cmdline-tools/bin/avdmanager  
+ extracting: cmdline-tools/bin/sdkmanager  
+ extracting: cmdline-tools/bin/d8    
+ extracting: cmdline-tools/bin/r8    
+ extracting: cmdline-tools/bin/retrace  
+ extracting: cmdline-tools/bin/resourceshrinker  
+ extracting: cmdline-tools/bin/apkanalyzer  
+ extracting: cmdline-tools/bin/lint  
+ extracting: cmdline-tools/bin/screenshot2  
+ extracting: cmdline-tools/bin/profgen  
+ extracting: cmdline-tools/lib/sdklib/libavdmanager_lib.jar  
+ extracting: cmdline-tools/lib/sdklib/sdklib.core.jar  
+ extracting: cmdline-tools/lib/common/tools.common.jar  
+ extracting: cmdline-tools/lib/annotations/annotations.jar  
+ extracting: cmdline-tools/lib/external/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.jar  
+ extracting: cmdline-tools/lib/external/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar  
+ extracting: cmdline-tools/lib/external/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar  
+ extracting: cmdline-tools/lib/external/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar  
+ extracting: cmdline-tools/lib/external/org/checkerframework/checker-qual/3.33.0/checker-qual-3.33.0.jar  
+ extracting: cmdline-tools/lib/external/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.jar  
+ extracting: cmdline-tools/lib/external/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.jar  
+ extracting: cmdline-tools/lib/external/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.jar  
+ extracting: cmdline-tools/lib/external/net/java/dev/jna/jna/5.6.0/jna-5.6.0.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.20/kotlin-stdlib-jdk8-1.9.20.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/kotlin/kotlin-stdlib/1.9.20/kotlin-stdlib-1.9.20.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.9.20/kotlin-stdlib-jdk7-1.9.20.jar  
+ extracting: cmdline-tools/lib/device_validator/tools.dvlib.jar  
+ extracting: cmdline-tools/lib/layoutlib-api/tools.layoutlib-api.jar  
+ extracting: cmdline-tools/lib/external/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0.jar  
+ extracting: cmdline-tools/lib/repository/tools.repository.jar  
+ extracting: cmdline-tools/lib/analytics-library/shared/tools.analytics-shared.jar  
+ extracting: cmdline-tools/lib/analytics-library/protos/src/main/proto/proto.jar  
+ extracting: cmdline-tools/lib/external/com/google/protobuf/protobuf-java/3.22.3/protobuf-java-3.22.3.jar  
+ extracting: cmdline-tools/lib/external/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar  
+ extracting: cmdline-tools/lib/external/com/google/jimfs/jimfs/1.1/jimfs-1.1.jar  
+ extracting: cmdline-tools/lib/external/com/sun/activation/javax.activation/1.2.0/javax.activation-1.2.0.jar  
+ extracting: cmdline-tools/lib/external/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar  
+ extracting: cmdline-tools/lib/external/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.jar  
+ extracting: cmdline-tools/lib/external/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2.jar  
+ extracting: cmdline-tools/lib/external/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1.jar  
+ extracting: cmdline-tools/lib/external/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2.jar  
+ extracting: cmdline-tools/lib/external/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8.jar  
+ extracting: cmdline-tools/lib/external/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1.jar  
+ extracting: cmdline-tools/lib/external/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16.jar  
+ extracting: cmdline-tools/lib/external/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar  
+ extracting: cmdline-tools/lib/external/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.jar  
+ extracting: cmdline-tools/lib/external/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.jar  
+ extracting: cmdline-tools/lib/external/commons-logging/commons-logging/1.2/commons-logging-1.2.jar  
+ extracting: cmdline-tools/lib/external/commons-codec/commons-codec/1.15/commons-codec-1.15.jar  
+ extracting: cmdline-tools/lib/sdklib/libsdkmanager_lib.jar  
+ extracting: cmdline-tools/lib/r8.jar  
+ extracting: cmdline-tools/lib/build-system/shrinker/libshrinker.jar  
+ extracting: cmdline-tools/lib/build-system/aapt2-proto/aapt2-proto.jar  
+ extracting: cmdline-tools/lib/sdk-common/tools.sdk-common.jar  
+ extracting: cmdline-tools/lib/ddmlib/tools.ddmlib.jar  
+ extracting: cmdline-tools/lib/sdklib/tools.sdklib.jar  
+ extracting: cmdline-tools/lib/external/javax/inject/javax.inject/1/javax.inject-1.jar  
+ extracting: cmdline-tools/lib/external/org/bouncycastle/bcpkix-jdk18on/1.77/bcpkix-jdk18on-1.77.jar  
+ extracting: cmdline-tools/lib/external/org/bouncycastle/bcprov-jdk18on/1.77/bcprov-jdk18on-1.77.jar  
+ extracting: cmdline-tools/lib/external/org/bouncycastle/bcutil-jdk18on/1.77/bcutil-jdk18on-1.77.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/intellij/deps/trove4j/1.0.20200330/trove4j-1.0.20200330.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/kotlin/kotlin-reflect/1.9.20/kotlin-reflect-1.9.20.jar  
+ extracting: cmdline-tools/lib/apkparser/cli/analyzer-cli.jar  
+ extracting: cmdline-tools/lib/apkparser/tools.binary-resources.jar  
+ extracting: cmdline-tools/lib/apkparser/analyzer/analyzer.jar  
+ extracting: cmdline-tools/lib/external/archive-patcher/explainer.jar  
+ extracting: cmdline-tools/lib/external/archive-patcher/generator.jar  
+ extracting: cmdline-tools/lib/external/archive-patcher/shared.jar  
+ extracting: cmdline-tools/lib/external/com/android/tools/smali/smali-baksmali/3.0.3/smali-baksmali-3.0.3.jar  
+ extracting: cmdline-tools/lib/external/com/android/tools/smali/smali-util/3.0.3/smali-util-3.0.3.jar  
+ extracting: cmdline-tools/lib/external/com/android/tools/smali/smali-dexlib2/3.0.3/smali-dexlib2-3.0.3.jar  
+ extracting: cmdline-tools/lib/external/com/beust/jcommander/1.78/jcommander-1.78.jar  
+ extracting: cmdline-tools/lib/profgen/profgen/libprofgen.jar  
+ extracting: cmdline-tools/lib/external/org/ow2/asm/asm/9.6/asm-9.6.jar  
+ extracting: cmdline-tools/lib/external/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.jar  
+ extracting: cmdline-tools/lib/lint/cli/cli.jar  
+ extracting: cmdline-tools/lib/lint/tools.lint-api.jar  
+ extracting: cmdline-tools/lib/lint/tools.lint-model.jar  
+ extracting: cmdline-tools/lib/build-system/builder-model/builder-model.jar  
+ extracting: cmdline-tools/lib/external/lint-psi/intellij-core/intellij-core-mvn.jar  
+ extracting: cmdline-tools/lib/external/lint-psi/kotlin-compiler/kotlin-compiler-mvn.jar  
+ extracting: cmdline-tools/lib/external/lint-psi/uast/uast.jar  
+ extracting: cmdline-tools/lib/build-system/tools.manifest-merger.jar  
+ extracting: cmdline-tools/lib/external/commons-io/commons-io/2.13.0/commons-io-2.13.0.jar  
+ extracting: cmdline-tools/lib/external/org/ow2/asm/asm-tree/9.6/asm-tree-9.6.jar  
+ extracting: cmdline-tools/lib/lint/tools.lint-checks.jar  
+ extracting: cmdline-tools/lib/lint/lint-checks-proto.jar  
+ extracting: cmdline-tools/lib/external/org/ow2/asm/asm-analysis/9.6/asm-analysis-9.6.jar  
+ extracting: cmdline-tools/lib/analytics-library/tracker/tools.analytics-tracker.jar  
+ extracting: cmdline-tools/lib/misc/screenshot2/libscreenshot2lib.jar  
+ extracting: cmdline-tools/lib/profgen/profgen-cli/libprofgen-cli-lib.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/kotlinx/kotlinx-cli-jvm/0.3.1/kotlinx-cli-jvm-0.3.1.jar  
+ extracting: cmdline-tools/lib/external/org/jetbrains/kotlin/kotlin-stdlib-common/1.9.20/kotlin-stdlib-common-1.9.20.jar  
+ extracting: cmdline-tools/lib/avdmanager-classpath.jar  
+ extracting: cmdline-tools/lib/sdkmanager-classpath.jar  
+ extracting: cmdline-tools/lib/d8-classpath.jar  
+ extracting: cmdline-tools/lib/r8-classpath.jar  
+ extracting: cmdline-tools/lib/retrace-classpath.jar  
+ extracting: cmdline-tools/lib/resourceshrinker-classpath.jar  
+ extracting: cmdline-tools/lib/apkanalyzer-classpath.jar  
+ extracting: cmdline-tools/lib/lint-classpath.jar  
+ extracting: cmdline-tools/lib/screenshot2-classpath.jar  
+ extracting: cmdline-tools/lib/profgen-classpath.jar  
+ extracting: cmdline-tools/source.properties  
+ extracting: cmdline-tools/NOTICE.txt  
+ extracting: cmdline-tools/lib/README  
+##[debug]sdkmanager available at: /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager
+Accepting Android SDK licenses
+/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager --licenses
+Loading local repository...                                                     
+[=========                              ] 25% Loading local repository...       
+[=========                              ] 25% Fetch remote repository...        
+[==========                             ] 26% Fetch remote repository...        
+[============                           ] 31% Fetch remote repository...        
+[============                           ] 32% Fetch remote repository...        
+[=============                          ] 33% Fetch remote repository...        
+[=============                          ] 35% Fetch remote repository...        
+[==============                         ] 36% Fetch remote repository...        
+[==============                         ] 37% Fetch remote repository...        
+[===============                        ] 38% Fetch remote repository...        
+[===============                        ] 39% Fetch remote repository...        
+[================                       ] 40% Fetch remote repository...        
+[================                       ] 41% Fetch remote repository...        
+[================                       ] 42% Fetch remote repository...        
+[=================                      ] 44% Fetch remote repository...        
+[=================                      ] 45% Fetch remote repository...        
+[==================                     ] 46% Fetch remote repository...        
+[==================                     ] 47% Fetch remote repository...        
+[===================                    ] 48% Fetch remote repository...        
+[===================                    ] 49% Fetch remote repository...        
+[====================                   ] 50% Fetch remote repository...        
+[====================                   ] 51% Fetch remote repository...        
+[====================                   ] 53% Fetch remote repository...        
+[=====================                  ] 54% Fetch remote repository...        
+[=====================                  ] 55% Fetch remote repository...        
+[======================                 ] 56% Fetch remote repository...        
+[======================                 ] 57% Fetch remote repository...        
+[=======================                ] 58% Fetch remote repository...        
+[=======================                ] 59% Fetch remote repository...        
+[========================               ] 60% Fetch remote repository...        
+[========================               ] 61% Fetch remote repository...        
+[=========================              ] 63% Fetch remote repository...        
+[=========================              ] 64% Fetch remote repository...        
+[=========================              ] 65% Fetch remote repository...        
+[==========================             ] 66% Fetch remote repository...        
+[==========================             ] 67% Fetch remote repository...        
+[===========================            ] 68% Fetch remote repository...        
+[===========================            ] 69% Fetch remote repository...        
+[============================           ] 70% Fetch remote repository...        
+[============================           ] 72% Fetch remote repository...        
+[=============================          ] 73% Fetch remote repository...        
+[=============================          ] 74% Fetch remote repository...        
+[=============================          ] 75% Fetch remote repository...        
+[=============================          ] 75% Computing updates...              
+[=======================================] 100% Computing updates...             
+7 of 8 SDK package licenses not accepted.
+Review licenses that have not been accepted (y/N)? 
+1/7: License android-googletv-license:
+---------------------------------------
+Terms and Conditions
+
+This is the Google TV Add-on for the Android Software Development Kit License Agreement.
+
+1. Introduction
+
+1.1 The Google TV Add-on for the Android Software Development Kit (referred to in this License Agreement as the "Google TV Add-on" and specifically including the Android system files, packaged APIs, and Google APIs add-ons) is licensed to you subject to the terms of this License Agreement. This License Agreement forms a legally binding contract between you and Google in relation to your use of the Google TV Add-on.
+
+1.2 "Google" means Google Inc., a Delaware corporation with principal place of business at 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States.
+
+2. Accepting this License Agreement
+
+2.1 In order to use the Google TV Add-on, you must first agree to this License Agreement. You may not use the Google TV Add-on if you do not accept this License Agreement.
+
+2.2 You can accept this License Agreement by:
+
+(A) clicking to accept or agree to this License Agreement, where this option is made available to you; or
+
+(B) by actually using the Google TV Add-on. In this case, you agree that use of the Google TV Add-on constitutes acceptance of the License Agreement from that point onwards.
+
+2.3 You may not use the Google TV Add-on and may not accept the Licensing Agreement if you are a person barred from receiving the Google TV Add-on under the laws of the United States or other countries including the country in which you are resident or from which you use the Google TV Add-on.
+
+2.4 If you are agreeing to be bound by this License Agreement on behalf of your employer or other entity, you represent and warrant that you have full legal authority to bind your employer or such entity to this License Agreement. If you do not have the requisite authority, you may not accept the Licensing Agreement or use the Google TV Add-on on behalf of your employer or other entity.
+
+3. Google TV Add-on License from Google
+
+3.1 Subject to the terms of this License Agreement, Google grants you a limited, worldwide, royalty-free, non- assignable and non-exclusive license to use the Google TV Add-on solely to develop applications to run on the Google TV platform.
+
+3.2 You agree that Google or third parties own all legal right, title and interest in and to the Google TV Add-on, including any Intellectual Property Rights that subsist in the Google TV Add-on. "Intellectual Property Rights" means any and all rights under patent law, copyright law, trade secret law, trademark law, and any and all other proprietary rights. Google reserves all rights not expressly granted to you.
+
+3.3 Except to the extent required by applicable third party licenses, you may not copy (except for backup purposes), modify, adapt, redistribute, decompile, reverse engineer, disassemble, or create derivative works of the Google TV Add-on or any part of the Google TV Add-on. Except to the extent required by applicable third party licenses, you may not load any part of the Google TV Add-on onto a mobile handset, television, or any other hardware device except a personal computer, combine any part of the Google TV Add-on with other software, or distribute any software or device incorporating a part of the Google TV Add-on.
+
+3.4 Use, reproduction and distribution of components of the Google TV Add-on licensed under an open source software license are governed solely by the terms of that open source software license and not this License Agreement.
+
+3.5 You agree that the form and nature of the Google TV Add-on that Google provides may change without prior notice to you and that future versions of the Google TV Add-on may be incompatible with applications developed on previous versions of the Google TV Add-on. You agree that Google may stop (permanently or temporarily) providing the Google TV Add-on (or any features within the Google TV Add-on) to you or to users generally at Google's sole discretion, without prior notice to you.
+
+3.6 Nothing in this License Agreement gives you a right to use any of Google's or it’s licensors’ trade names, trademarks, service marks, logos, domain names, or other distinctive brand features.
+
+3.7 You agree that you will not remove, obscure, or alter any proprietary rights notices (including copyright and trademark notices) that may be affixed to or contained within the Google TV Add-on.
+
+4. Use of the Google TV Add-on by You
+
+4.1 Google agrees that it obtains no right, title or interest from you (or your licensors) under this License Agreement in or to any software applications that you develop using the Google TV Add-on, including any intellectual property rights that subsist in those applications.
+
+4.2 You agree to use the Google TV Add-on and write applications only for purposes that are permitted by (a) this License Agreement and (b) any applicable law, regulation or generally accepted practices or guidelines in the relevant jurisdictions (including any laws regarding the export of data or software to and from the United States or other relevant countries).
+
+4.3 You agree that if you use the Google TV Add-on to develop applications for general public users, you will protect the privacy and legal rights of those users. If the users provide you with user names, passwords, or other login information or personal information, your must make the users aware that the information will be available to your application, and you must provide legally adequate privacy notice and protection for those users. If your application stores personal or sensitive information provided by users, it must do so securely. If the user provides your application with Google Account information, your application may only use that information to access the user's Google Account when, and for the limited purposes for which, the user has given you explicit permission to do so.
+
+4.4 You agree that you will not engage in any activity with the Google TV Add-on, including the development or distribution of an application, that interferes with, disrupts, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of any third party including, but not limited to, Google, Multichannel Video Program Distributors or any mobile communications carrier.
+
+4.5 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any data, content, or resources that you create, transmit or display through the Google TV platform and/or applications for the Google TV platform, and for the consequences of your actions (including any loss or damage which Google may suffer) by doing so.
+
+4.6 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any breach of your obligations under this License Agreement, any applicable third party contract or Terms of Service, or any applicable law or regulation, and for the consequences (including any loss or damage which Google or any third party may suffer) of any such breach.
+
+5. Your Developer Credentials
+
+5.1 You agree that you are responsible for maintaining the confidentiality of any developer credentials that may be issued to you by Google or which you may choose yourself and that you will be solely responsible for all applications that are developed under your developer credentials.
+
+6. Privacy and Information
+
+6.1 In order to continually innovate and improve the Google TV Add-on, Google may collect certain usage statistics from the software including but not limited to a unique identifier, associated IP address, version number of the software, and information on which tools and/or services in the Google TV Add-on are being used and how they are being used. Before any of this information is collected, the Google TV Add-on will notify you and seek your consent. If you withhold consent, the information will not be collected.
+
+6.2 The data collected is examined in the aggregate to improve the Google TV Add-on and is maintained in accordance with Google's Privacy Policy.
+
+7. Third Party Applications for the Google TV Platform
+
+7.1 If you use the Google TV Add-on to run applications developed by a third party or that access data, content or resources provided by a third party, you agree that Google is not responsible for those applications, data, content, or resources. You understand that all data, content or resources which you may access through such third party applications are the sole responsibility of the person from which they originated and that Google is not liable for any loss or damage that you may experience as a result of the use or access of any of those third party applications, data, content, or resources.
+
+7.2 You should be aware the data, content, and resources presented to you through such a third party application may be protected by intellectual property rights which are owned by the providers (or by other persons or companies on their behalf). You may not modify, rent, lease, loan, sell, distribute or create derivative works based on these data, content, or resources (either in whole or in part) unless you have been specifically given permission to do so by the relevant owners.
+
+7.3 You acknowledge that your use of such third party applications, data, content, or resources may be subject to separate terms between you and the relevant third party. In that case, this License Agreement does not affect your legal relationship with these third parties.
+
+8. Using Google TV APIs
+
+8.1 If you use any Google TV API to retrieve data from Google, you acknowledge that the data (“Google TV API Content”) may be protected by intellectual property rights which are owned by Google or those parties that provide the data (or by other persons or companies on their behalf). Your use of any such API may be subject to additional Terms of Service. You may not modify, rent, lease, loan, sell, distribute or create derivative works based on this data (either in whole or in part) unless allowed by the relevant Terms of Service. Some portions of the Google TV API Content are licensed to Google by third parties, including but not limited to Tribune Media Services
+
+8.2 If you use any API to retrieve a user's data from Google, you acknowledge and agree that you shall retrieve data only with the user's explicit consent and only when, and for the limited purposes for which, the user has given you permission to do so.
+
+8.3 Except as explicitly permitted in Section 3 (Google TV Add-on License from Google), you must:
+
+(a) not modify nor format the Google TV API Content except to the extent reasonably and technically necessary to optimize the display such Google TV API Content in your application;
+
+(b) not edit the Google TV API Content in a manner that renders the Google TV API Content inaccurate of alters its inherent meaning (provided that displaying excerpts will not violate the foregoing); or
+
+(c) not create any commercial audience measurement tool or service using the Google TV API Content
+
+9. Terminating this License Agreement
+
+9.1 This License Agreement will continue to apply until terminated by either you or Google as set out below.
+
+9.2 If you want to terminate this License Agreement, you may do so by ceasing your use of the Google TV Add-on and any relevant developer credentials.
+
+9.3 Google may at any time, terminate this License Agreement with you if:
+
+(A) you have breached any provision of this License Agreement; or
+
+(B) Google is required to do so by law; or
+
+(C) the partner with whom Google offered certain parts of Google TV Add-on (such as APIs) to you has terminated its relationship with Google or ceased to offer certain parts of the Google TV Add-on to you; or
+
+(D) Google decides to no longer providing the Google TV Add-on or certain parts of the Google TV Add-on to users in the country in which you are resident or from which you use the service, or the provision of the Google TV Add-on or certain Google TV Add-on services to you by Google is, in Google's sole discretion, no longer commercially viable.
+
+9.4 When this License Agreement comes to an end, all of the legal rights, obligations and liabilities that you and Google have benefited from, been subject to (or which have accrued over time whilst this License Agreement has been in force) or which are expressed to continue indefinitely, shall be unaffected by this cessation, and the provisions of paragraph 14.7 shall continue to apply to such rights, obligations and liabilities indefinitely.
+
+10. DISCLAIMER OF WARRANTIES
+
+10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE GOOGLE TV ADD-ON IS AT YOUR SOLE RISK AND THAT THE GOOGLE TV ADD-ON IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+
+10.2 YOUR USE OF THE GOOGLE TV ADD-ON AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE GOOGLE TV ADD-ON IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE.
+
+10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+11. LIMITATION OF LIABILITY
+
+11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
