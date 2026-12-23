@@ -1,0 +1,6 @@
+{
+  "name": "Ценник",
+  "description": "Сканер цен в продуктовых магазинах по фото и видео с базой данных и сравнением по магазинам.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
