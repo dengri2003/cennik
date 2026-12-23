@@ -39,6 +39,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
@@ -72,12 +73,20 @@ import com.example.data.model.Store
 import com.example.data.model.StorePalette
 import com.example.data.model.UnitOptions
 import com.example.ui.theme.PriceMonoStyle
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.TableChart
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 private enum class DatabaseSubTab(val label: String) {
-    ENTRIES("База цен"),
-    STORES("Магазины")
+    ENTRIES("Цены"),
+    STORES("Магазины"),
+    BACKUP("Файл")
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -88,7 +97,10 @@ fun DatabaseScreen(
     onSaveEntry: (PriceEntry, String, () -> Unit) -> Unit,
     onDeleteEntry: (String) -> Unit,
     onSaveStore: (String?, String, String, String, String, () -> Unit) -> Unit,
-    onDeleteStore: (String) -> Unit
+    onDeleteStore: (String) -> Unit,
+    onExportJson: (Uri) -> Unit,
+    onExportCsv: (Uri) -> Unit,
+    onImportJson: (Uri) -> Unit
 ) {
     var subTab by remember { mutableStateOf(DatabaseSubTab.ENTRIES) }
     var editingEntry by remember { mutableStateOf<PriceEntry?>(null) }
@@ -143,8 +155,12 @@ fun DatabaseScreen(
                     ),
                     modifier = Modifier.testTag("db_tab_${tab.name.lowercase()}")
                 ) {
-                    val count = if (tab == DatabaseSubTab.ENTRIES) entries.size else stores.size
-                    Text("${tab.label} ($count)", maxLines = 1)
+                    val label = when (tab) {
+                        DatabaseSubTab.ENTRIES -> "${tab.label} (${entries.size})"
+                        DatabaseSubTab.STORES -> "${tab.label} (${stores.size})"
+                        DatabaseSubTab.BACKUP -> tab.label
+                    }
+                    Text(label, maxLines = 1)
                 }
             }
         }
@@ -166,6 +182,15 @@ fun DatabaseScreen(
                     onAddStore = { showCreateStoreDialog = true },
                     onEditStore = { editingStore = it },
                     onDeleteStore = onDeleteStore
+                )
+            }
+            DatabaseSubTab.BACKUP -> {
+                BackupRestoreSection(
+                    entriesCount = entries.size,
+                    storesCount = stores.size,
+                    onExportJson = onExportJson,
+                    onExportCsv = onExportCsv,
+                    onImportJson = onImportJson
                 )
             }
         }
@@ -322,7 +347,7 @@ private fun PriceEntryCard(
     onDelete: () -> Unit
 ) {
     val dateFormat = remember { SimpleDateFormat("d MMM", Locale.forLanguageTag("ru")) }
-    val dateStr = entry.createdAt?.toDate()?.let { dateFormat.format(it) } ?: "Сегодня"
+    val dateStr = dateFormat.format(Date(entry.createdAtMillis))
 
     OutlinedCard(
         shape = RoundedCornerShape(18.dp),
@@ -593,6 +618,105 @@ private fun StoresDatabaseList(
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BackupRestoreSection(
+    entriesCount: Int,
+    storesCount: Int,
+    onExportJson: (Uri) -> Unit,
+    onExportCsv: (Uri) -> Unit,
+    onImportJson: (Uri) -> Unit
+) {
+    val exportJsonLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        uri?.let(onExportJson)
+    }
+
+    val exportCsvLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        uri?.let(onExportCsv)
+    }
+
+    val importJsonLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        uri?.let(onImportJson)
+    }
+
+    val fileDate = remember {
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        OutlinedCard(
+            shape = RoundedCornerShape(20.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("Локальная резервная копия", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = "Все данные хранятся на этом устройстве (магазинов: $storesCount, цен: $entriesCount). " +
+                        "Вы можете сохранить базу в файл или перенести её с другого телефона без облака.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Button(
+                    onClick = { exportJsonLauncher.launch("cennik-backup-$fileDate.json") },
+                    enabled = storesCount > 0 || entriesCount > 0,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .testTag("export_json_button"),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(Icons.Rounded.FileDownload, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Экспорт базы (.json)")
+                }
+
+                OutlinedButton(
+                    onClick = { exportCsvLauncher.launch("cennik-prices-$fileDate.csv") },
+                    enabled = entriesCount > 0,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .testTag("export_csv_button"),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(Icons.Rounded.TableChart, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Выгрузить таблицу (.csv)")
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        importJsonLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .testTag("import_json_button"),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(Icons.Rounded.FileUpload, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Импорт из файла (.json)")
                 }
             }
         }

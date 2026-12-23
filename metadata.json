@@ -1,6 +1,6 @@
 {
   "name": "Ценник",
-  "description": "Сканер цен в продуктовых магазинах по фото и видео с базой данных и сравнением по магазинам.",
+  "description": "Офлайн-сканер ценников по камере, фото и видео на Tesseract OCR с локальной базой Room и сравнением цен по магазинам.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

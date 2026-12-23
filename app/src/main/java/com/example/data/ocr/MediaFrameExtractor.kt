@@ -1,9 +1,13 @@
-package com.example.data.ai
+package com.example.data.ocr
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
+import android.graphics.Paint
 import android.media.ExifInterface
 import android.media.MediaMetadataRetriever
 import android.net.Uri
@@ -17,7 +21,7 @@ object MediaFrameExtractor {
     suspend fun loadScaledBitmapFromUri(
         context: Context,
         uri: Uri,
-        maxDimension: Int = 1280
+        maxDimension: Int = 1440
     ): Bitmap = withContext(Dispatchers.IO) {
         val boundsOptions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri)?.use { stream ->
@@ -47,7 +51,7 @@ object MediaFrameExtractor {
         context: Context,
         videoUri: Uri,
         maxFrames: Int = 8,
-        maxDimension: Int = 1024
+        maxDimension: Int = 1280
     ): List<Bitmap> = withContext(Dispatchers.IO) {
         val retriever = MediaMetadataRetriever()
         try {
@@ -92,9 +96,36 @@ object MediaFrameExtractor {
         }
     }
 
-    fun scaleAndRotateBitmap(bitmap: Bitmap, rotationDegrees: Int, maxDimension: Int = 1280): Bitmap {
+    fun scaleAndRotateBitmap(bitmap: Bitmap, rotationDegrees: Int, maxDimension: Int = 1440): Bitmap {
         val rotated = rotateBitmapIfNeeded(bitmap, rotationDegrees)
         return scaleBitmapToMax(rotated, maxDimension)
+    }
+
+    /**
+     * Converts to high-contrast grayscale so Tesseract reads printed store price tags more reliably.
+     */
+    fun enhanceForOcr(source: Bitmap): Bitmap {
+        val width = source.width.coerceAtLeast(1)
+        val height = source.height.coerceAtLeast(1)
+        val output = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(output)
+        val contrast = 1.45f
+        val translate = (-0.5f * contrast + 0.5f) * 255f
+        val grayMatrix = ColorMatrix().apply { setSaturation(0f) }
+        val contrastMatrix = ColorMatrix(
+            floatArrayOf(
+                contrast, 0f, 0f, 0f, translate,
+                0f, contrast, 0f, 0f, translate,
+                0f, 0f, contrast, 0f, translate,
+                0f, 0f, 0f, 1f, 0f
+            )
+        )
+        grayMatrix.postConcat(contrastMatrix)
+        val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
+            colorFilter = ColorMatrixColorFilter(grayMatrix)
+        }
+        canvas.drawBitmap(source, 0f, 0f, paint)
+        return output
     }
 
     private fun readExifRotation(context: Context, uri: Uri): Int {

@@ -1,14 +1,13 @@
 package com.example.data.model
 
-import androidx.annotation.Keep
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.DocumentId
-import com.google.firebase.firestore.IgnoreExtraProperties
-import com.google.firebase.firestore.ServerTimestamp
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import java.util.Locale
+import java.util.UUID
 import kotlin.math.roundToInt
 
 enum class CaptureSource(val wireValue: String, val displayLabel: String) {
+    LIVE("LIVE", "Живой кадр"),
     CAMERA("CAMERA", "Камера"),
     PHOTO("PHOTO", "Фото"),
     VIDEO("VIDEO", "Видео"),
@@ -51,22 +50,20 @@ object StorePalette {
     )
 }
 
-@Keep
-@IgnoreExtraProperties
+@Entity(tableName = "stores")
 data class Store(
-    @DocumentId val id: String = "",
+    @PrimaryKey val id: String = UUID.randomUUID().toString(),
     val name: String = "",
     val address: String = "",
     val note: String = "",
     val colorHex: String = "#0E6B4B",
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val updatedAtMillis: Long = System.currentTimeMillis()
 )
 
-@Keep
-@IgnoreExtraProperties
+@Entity(tableName = "price_entries")
 data class PriceEntry(
-    @DocumentId val id: String = "",
+    @PrimaryKey val id: String = "",
     val productName: String = "",
     val normalizedKey: String = "",
     val brand: String = "",
@@ -81,8 +78,8 @@ data class PriceEntry(
     val promo: Boolean = false,
     val sourceType: String = CaptureSource.MANUAL.wireValue,
     val notes: String = "",
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val updatedAtMillis: Long = System.currentTimeMillis()
 ) {
     fun captureSource(): CaptureSource = CaptureSource.fromWire(sourceType)
 
@@ -112,7 +109,11 @@ data class PriceEntry(
         val amount = unitAmount ?: return null
         val label = unitLabel.trim()
         if (label.isEmpty()) return null
-        val cleanAmount = if (amount % 1.0 == 0.0) amount.toInt().toString() else String.format(Locale.US, "%.2f", amount).trimEnd('0').trimEnd('.')
+        val cleanAmount = if (amount % 1.0 == 0.0) {
+            amount.toInt().toString()
+        } else {
+            String.format(Locale.US, "%.2f", amount).trimEnd('0').trimEnd('.')
+        }
         return "$cleanAmount $label"
     }
 }
@@ -188,14 +189,16 @@ object ProductNormalizer {
                 entry.normalizedKey.ifBlank { normalizeProductKey(entry.productName) }
             }
             .mapNotNull { (key, groupEntries) ->
-                // Pick the latest entry per store for fair cross-store comparison, while keeping full list sorted
                 val sorted = groupEntries.sortedWith(
                     compareBy<PriceEntry> { it.price }
-                        .thenByDescending { it.createdAt?.seconds ?: 0L }
+                        .thenByDescending { it.createdAtMillis }
                 )
                 val best = sorted.firstOrNull() ?: return@mapNotNull null
                 val highest = sorted.last()
-                val storesCount = sorted.map { it.storeName.trim().lowercase(Locale.getDefault()) }.distinct().size
+                val storesCount = sorted
+                    .map { it.storeName.trim().lowercase(Locale.getDefault()) }
+                    .distinct()
+                    .size
                 val diff = (highest.price - best.price).coerceAtLeast(0.0)
                 val pct = if (highest.price > best.price && highest.price > 0.0) {
                     ((diff / highest.price) * 100.0).roundToInt().coerceIn(0, 99)

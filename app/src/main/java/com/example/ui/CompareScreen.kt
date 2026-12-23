@@ -66,6 +66,7 @@ import com.example.data.model.ProductNormalizer
 import com.example.data.model.Store
 import com.example.ui.theme.PriceMonoStyle
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 @Composable
@@ -543,7 +544,7 @@ private fun ProductComparisonDetailScreen(
             items(group.entriesSortedByPrice, key = { it.id }) { entry ->
                 val isBest = entry.id == group.bestEntry.id
                 val ratio = (entry.price / maxPrice).toFloat().coerceIn(0.16f, 1f)
-                val dateLabel = entry.createdAt?.toDate()?.let { dateFormat.format(it) } ?: "Только что"
+                val dateLabel = dateFormat.format(Date(entry.createdAtMillis))
 
                 OutlinedCard(
                     shape = RoundedCornerShape(18.dp),
@@ -740,7 +741,7 @@ private fun CompareEmptyState(onGoToScan: () -> Unit) {
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Отсканируйте ценники камерой или видео в разных магазинах — мы сгруппируем товары и покажем, где дешевле.",
+            text = "Отсканируйте ценники камерой, видео или добавьте вручную в разных магазинах — приложение сохранит всё локально и покажет, где выгоднее.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
